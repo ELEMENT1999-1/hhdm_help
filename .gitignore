@@ -1,0 +1,12 @@
+﻿
+# Never commit secrets
+*.key
+.env
+.env.*
+local.settings.json
+**/ApiKey*
+**/*apikey*
+
+# OS
+Thumbs.db
+.DS_Store

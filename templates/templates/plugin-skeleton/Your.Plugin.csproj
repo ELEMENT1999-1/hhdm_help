@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Your.Plugin</RootNamespace>
+    <AssemblyName>Your.Plugin.Assembly</AssemblyName>
+    <!-- Must match PluginInfo.json EntryDll -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!--
+    Add references with CopyLocal=false (Private=false).
+    Paths assume default install dir; adjust if HH DM is elsewhere.
+    Do NOT copy these DLLs into your plugin output.
+  -->
+  <ItemGroup>
+    <Reference Include="HHDev.Core.NETStandard">
+      <HintPath>C:\Program Files\HH Development\HH Data Management\HHDev.Core.NETStandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HHDev.Core.WPF">
+      <HintPath>C:\Program Files\HH Development\HH Data Management\HHDev.Core.WPF.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HHDev.Sync.Core">
+      <HintPath>C:\Program Files\HH Development\HH Data Management\HHDev.Sync.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HHDev.Sync.Client">
+      <HintPath>C:\Program Files\HH Development\HH Data Management\HHDev.Sync.Client.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HHDev.DataManagement.Core">
+      <HintPath>C:\Program Files\HH Development\HH Data Management\HHDev.DataManagement.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HHDev.DataManagement.Client.Core">
+      <HintPath>C:\Program Files\HH Development\HH Data Management\HHDev.DataManagement.Client.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HHDev.DataManagement.Client.Wpf">
+      <HintPath>C:\Program Files\HH Development\HH Data Management\HHDev.DataManagement.Client.Wpf.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Official docs also list: HHDev.Core.NETFramework.dll, HHDev.ReportGeneration.dll if present -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="PluginInfo.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

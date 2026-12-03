@@ -1,0 +1,23 @@
+{
+  "skill": "hhdm-help",
+  "skill_version": "1.2.0",
+  "updated": "2026-11-24",
+  "hhdm_target_version": "26.2",
+  "hhdm_assembly_version": "26.2.1.4487",
+  "help_pages": 131,
+  "assemblies_analyzed": 28,
+  "type_count_csv": 24718,
+  "github": "https://github.com/ELEMENT1999-1/hhdm_help",
+  "install": {
+    "windows": "irm https://raw.githubusercontent.com/ELEMENT1999-1/hhdm_help/main/install.ps1 | iex",
+    "unix": "curl -fsSL https://raw.githubusercontent.com/ELEMENT1999-1/hhdm_help/main/install.sh | bash"
+  },
+  "contents": {
+    "operations": "docs/OPERATIONS.md",
+    "api_cheatsheet": "docs/api-endpoints.md",
+    "api_writable_params": "docs/api-writable-parameters.md",
+    "plugin_skeleton": "templates/plugin-skeleton/",
+    "reverse_notes": "docs/reverse/REVERSE-NOTES.md",
+    "entity_fields": "docs/reverse/entity-fields-full.csv"
+  }
+}

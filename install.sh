@@ -45,5 +45,14 @@ if grep -RE "ApiKey\s*[:=]\s*[0-9a-f]{8}-[0-9a-f]{4}-" "$TARGET" >/dev/null 2>&1
   echo "WARNING: possible API key in package — rotate before publishing" >&2
 fi
 
+# post-install self-check
+PAGE_COUNT=$(find "$TARGET/docs/pages" -type f -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
+echo "==> Self-check:"
+for f in SKILL.md docs/INDEX.md docs/api-endpoints.md docs/api-writable-parameters.md docs/reverse/entity-fields-full.csv version.json templates/plugin-skeleton/PluginInfo.json; do
+  if [ -f "$TARGET/$f" ]; then echo "    OK  $f"; else echo "    WARN missing $f"; fi
+done
+if [ "$PAGE_COUNT" -ge 131 ]; then echo "    OK  pages=$PAGE_COUNT"; else echo "    WARN pages=$PAGE_COUNT (expected >=131)"; fi
+
 echo "OK installed: $TARGET"
 echo "Next: new MiMo session → ask HH DM; for API set HHDM_API_KEY / HHDM_ACCOUNT_ID (see SKILL.md)."
+echo "Local search: ./query.sh tyre mileage"

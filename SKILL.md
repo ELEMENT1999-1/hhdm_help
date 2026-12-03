@@ -11,8 +11,12 @@ description: HH Data Management (HH DM) 全能知识库与控制面。当用户�
 |------|--------|----------|
 | **A. 操作问答** | 怎么点、怎么设、为何空白 | `docs/OPERATIONS.md` + `docs/pages/*` |
 | **B. 结构真相** | 类型在哪、字段名、插件 ABI、Sync/DMI | `docs/reverse/*` |
-| **C. REST API** | 读写云端数据（需 ApiKey） | `docs/pages/extensibility__api*` + 本 skill API 节 |
-| **D. 插件/扩展** | 写插件、改 UI、自定义 FlatModel | `docs/pages/extensibility__plugins*` + reverse §8 |
+| **C. REST API** | 读写云端数据（需 ApiKey） | **`docs/api-endpoints.md`** + **`docs/api-writable-parameters.md`** |
+| **D. 插件/扩展** | 写插件、改 UI、自定义 FlatModel | **`templates/plugin-skeleton/`** + `extensibility__plugins*` + reverse §8 |
+
+**版本元数据：** `version.json`（skill 1.x / HH DM 26.2）  
+**本地搜索（无 AI）：** `query.ps1` / `query.sh`（见 `query.md`）  
+**发包校验：** `scripts/validate.ps1` 或 `scripts/validate.sh`
 
 ---
 
@@ -140,17 +144,20 @@ CSV 列：`full_name,kind,base_type,interfaces,method_count,field_count,property
 
 ### C. REST API
 
+- **速查（优先）：`docs/api-endpoints.md`**（模板、Search mode、TyreSet 写序、Canopy、TimingIntegration）
+- **可写参数/关联字段：`docs/api-writable-parameters.md`**（ParameterUpdates 发现方法、Value 格式、B 层关联）
 - 认证/参数：`docs/pages/extensibility__api.md`
-- 端点：`extensibility__api__endpoint-descriptions.md`
+- 端点细节：`extensibility__api__endpoint-descriptions.md`
 - 包装：`extensibility__api__{dotnet,python,matlab}.md`
 - 实体字段：`docs/reverse/entity-fields-full.csv`
 - 已知坑：见上文「首次使用 / API 配置」
 
 ### D. 插件
 
-- 创建：`extensibility__plugins__creating-a-plugin.md`
+- **脚手架：`templates/plugin-skeleton/`**（csproj + PluginInfo.json + 入口类 + README）
+- 创建文档：`extensibility__plugins__creating-a-plugin.md`
 - ABI 真相：`REVERSE-NOTES.md` §8（`ICustomizeUserInterfacePlugin` 在 **Core.WPF**；`PluginManager` 在 **Client.Wpf.PluginFramework**）
-- 版本：`PluginInfo.json` `TargetVersionNumber` 对齐宿主（分析基线 **26.2**）
+- 版本：`PluginInfo.json` `TargetVersionNumber` = **`26.2`**
 
 ---
 
@@ -225,3 +232,10 @@ Data Ex-/Import → Profile → Excel。
 - reverse 为静态分析 + 关键反编译，**非**官方源码、非全量方法 100%  
 - 不默认执行 HH DM、不默认改本机设置  
 - 不把 ApiKey/密码写入任何仓库文件  
+
+## 本 skill 的 GitHub 安装源
+
+- 仓库：https://github.com/ELEMENT1999-1/hhdm_help  
+- Windows：`irm https://raw.githubusercontent.com/ELEMENT1999-1/hhdm_help/main/install.ps1 | iex`  
+- Unix：`curl -fsSL https://raw.githubusercontent.com/ELEMENT1999-1/hhdm_help/main/install.sh | bash`  
+- 首次要 API 时仍走上方「首次使用 / API 配置」  

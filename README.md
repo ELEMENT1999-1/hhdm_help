@@ -14,7 +14,13 @@ hhdm-help/
 ├── SKILL.md                 # 能力总览 + 首次 API 引导 + 路由
 ├── README.md
 ├── install.ps1              # Windows 一键安装
-├── install.sh               # macOS/Linux 一键安装
+├── install.sh
+├── query.ps1 / query.sh     # 本地关键词搜索
+├── version.json
+├── scripts/validate.ps1|sh # 发包自检
+├── templates/plugin-skeleton/
+├── .github/workflows/validate.yml
+├── docs/api-endpoints.md               # macOS/Linux 一键安装
 ├── locales/zh-CN.json, en-US.json
 └── docs/
     ├── INDEX.md             # 131 页 URL ↔ 本地文件
@@ -106,4 +112,14 @@ skill 在**第一次需要调 API** 时会引导你：
 ## 许可与来源
 
 - 操作文档内容源自官方 help 站点（供个人/团队离线使用；版权归 HH Development）  
-- reverse 分析为对已安装客户端的静态阅读结果  
+- reverse 分析为对已安装客户端的静态阅读结果
+## 新增（v1.1）
+
+- docs/api-endpoints.md — REST 速查（Search/TyreSet 写序/Canopy/Timing）
+- 	emplates/plugin-skeleton/ — 26.2 插件脚手架
+- scripts/validate.ps1|sh + .github/workflows/validate.yml — 发包校验
+- query.ps1 / query.sh — 本地搜索
+- ersion.json — 版本元数据
+- 安装脚本 **self-check**（页数/关键文件）
+- `docs/api-writable-parameters.md` — ParameterUpdates 发现方法与 B 层关联字段
+- CI **install-smoke**（Actions 本地安装冒烟）

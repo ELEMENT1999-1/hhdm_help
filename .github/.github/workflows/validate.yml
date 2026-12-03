@@ -1,0 +1,56 @@
+# hhdm-help package validation + install smoke
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate skill package
+        run: |
+          chmod +x scripts/validate.sh
+          ./scripts/validate.sh .
+
+      - name: Structure checks (flat layout)
+        run: |
+          test -f SKILL.md
+          test -f docs/pages/extensibility__api.md
+          test -f docs/api-endpoints.md
+          test -f docs/api-writable-parameters.md
+          test -f docs/reverse/entity-fields-full.csv
+          test -f templates/plugin-skeleton/PluginInfo.json
+          echo "structure OK"
+
+  install-smoke:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install via install.sh (local source, no network clone of self)
+        env:
+          # force script path mode: empty REPO uses script directory
+          REPO: ""
+          DEST_ROOT: ${{ runner.temp }}/hhdm-skills
+        run: |
+          chmod +x install.sh
+          # REPO empty → copy from script dir (repo root must contain SKILL.md)
+          REPO= DEST_ROOT="$DEST_ROOT" bash ./install.sh
+          test -f "$DEST_ROOT/hhdm-help/SKILL.md"
+          test -f "$DEST_ROOT/hhdm-help/docs/INDEX.md"
+          test -f "$DEST_ROOT/hhdm-help/docs/api-endpoints.md"
+          test -f "$DEST_ROOT/hhdm-help/docs/reverse/entity-fields-full.csv"
+          PAGES=$(find "$DEST_ROOT/hhdm-help/docs/pages" -name '*.md' | wc -l)
+          echo "pages=$PAGES"
+          test "$PAGES" -ge 131
+          echo "install smoke OK"

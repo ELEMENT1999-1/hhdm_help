@@ -85,8 +85,29 @@ try {
     Select-String -Pattern "(ApiKey|api[_-]?key|password|secret)\s*[:=]\s*[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-" -ErrorAction SilentlyContinue
   if ($leaks) { Write-Warning "Possible API key found in package — rotate and purge before publishing!" }
 
+  # post-install self-check (non-fatal warnings)
+  $pageCount = @(Get-ChildItem (Join-Path $target "docs\pages") -Filter *.md -File -Recurse -ErrorAction SilentlyContinue).Count
+  $checks = @(
+    @{ Name = "SKILL.md"; Ok = (Test-Path (Join-Path $target "SKILL.md")) },
+    @{ Name = "docs/INDEX.md"; Ok = (Test-Path (Join-Path $target "docs\INDEX.md")) },
+    @{ Name = "docs/api-endpoints.md"; Ok = (Test-Path (Join-Path $target "docs\api-endpoints.md")) },
+    @{ Name = "docs/api-writable-parameters.md"; Ok = (Test-Path (Join-Path $target "docs\api-writable-parameters.md")) },
+    @{ Name = "entity-fields-full.csv"; Ok = (Test-Path (Join-Path $target "docs\reverse\entity-fields-full.csv")) },
+    @{ Name = "plugin-skeleton"; Ok = (Test-Path (Join-Path $target "templates\plugin-skeleton\PluginInfo.json")) },
+    @{ Name = "version.json"; Ok = (Test-Path (Join-Path $target "version.json")) },
+    @{ Name = "pages>=$pageCount"; Ok = ($pageCount -ge 131) }
+  )
+  Write-Host "==> Self-check:"
+  $bad = 0
+  foreach ($c in $checks) {
+    if ($c.Ok) { Write-Host ("    OK  " + $c.Name) }
+    else { Write-Host ("    WARN missing " + $c.Name); $bad++ }
+  }
+  if ($pageCount -lt 131) { Write-Warning "docs/pages=$pageCount (expected >=131)" }
+
   Write-Host ""
   Write-Host "OK installed: $target"
+  if ($bad -gt 0) { Write-Warning "$bad check(s) failed — package may be incomplete" }
   Write-Host "Next:"
   Write-Host " 1) Open a new MiMo session and ask an HH DM question."
   Write-Host " 2) For API: set HHDM_API_KEY / HHDM_ACCOUNT_ID (see SKILL.md 首次使用)."

@@ -1,0 +1,4 @@
+{
+  "EntryDll": "Your.Plugin.Assembly.dll",
+  "TargetVersionNumber": "26.2"
+}
